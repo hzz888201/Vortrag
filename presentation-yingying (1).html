@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yingying He - Selbstvorstellung</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 3rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            color: #34495e;
+            font-size: 2.8rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 400;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        h3 {
+            color: #2980b9;
+            font-size: 2rem;
+            margin-bottom: 1.2rem;
+            font-weight: 500;
+        }
+
+        .personal-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .info-text {
+            font-size: 1.5rem;
+            line-height: 2.2;
+            color: #2c3e50;
+        }
+
+        .info-highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 0.3rem 0.6rem;
+            border-radius: 5px;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+
+        .photo-container {
+            text-align: center;
+            position: relative;
+        }
+
+        .photo-container img {
+            width: 320px;
+            height: 400px;
+            border-radius: 20px;
+            object-fit: cover;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-container img:hover {
+            transform: scale(1.05);
+        }
+
+        .education-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1300px;
+            width: 100%;
+        }
+
+        .education-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border-left: 5px solid #3498db;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .education-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+        }
+
+        .education-card p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .education-card ul {
+            margin-top: 1rem;
+        }
+
+        .education-card ul li {
+            font-size: 1.2rem;
+            line-height: 2;
+            margin: 0.8rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .skills-container {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .skill-category {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-category p {
+            font-size: 1.2rem;
+            margin: 1rem 0;
+        }
+
+        .skill-category ul li {
+            font-size: 1.15rem;
+            line-height: 2;
+        }
+
+        .project-container {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+            text-align: left;
+        }
+
+        .experience-timeline {
+            max-width: 1100px;
+            width: 100%;
+            position: relative;
+        }
+
+        .timeline-item {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-left: 5px solid #e74c3c;
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(10px);
+        }
+
+        .timeline-item h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-item p {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: #2c3e50;
+        }
+
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            max-width: 1200px;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        .hobby-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            border-top: 5px solid #27ae60;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .hobby-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #27ae60;
+        }
+
+        .hobby-card p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1.5rem;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            padding: 1rem 2rem;
+            background: rgba(52, 152, 219, 0.9);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .nav-btn:hover {
+            background: rgba(52, 152, 219, 1);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 40px;
+            right: 40px;
+            color: white;
+            font-size: 1.3rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            font-weight: 500;
+        }
+
+        .thank-you {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .thank-you h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient 3s ease infinite;
+        }
+
+        @keyframes gradient {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .contact-info {
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            line-height: 2;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        li:before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            color: #3498db;
+            font-size: 0.8em;
+        }
+
+        p {
+            margin: 0.5rem 0;
+        }
+
+        .project-list {
+            font-size: 1.3rem;
+            line-height: 2.8;
+            text-align: left;
+        }
+
+        .project-list li {
+            margin: 1.2rem 0;
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(155, 89, 182, 0.1));
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .project-list li:hover {
+            transform: translateX(10px);
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.2), rgba(155, 89, 182, 0.2));
+        }
+
+        /* Animationen für Slides */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide.active > * {
+            animation: slideIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="slide-counter">
+            <span id="current-slide">1</span> / <span id="total-slides">7</span>
+        </div>
+
+        <!-- Slide 1: Persönliche Informationen -->
+        <div class="slide active" id="slide-1">
+            <div class="personal-info">
+                <div>
+                    <h1>Yingying He</h1>
+                    <div class="info-text">
+                        <p><span class="info-highlight">Studiengang:</span> Bauingenieurwesen (Windenergie)</p>
+                        <p><span class="info-highlight">Universität:</span> Leibniz Universität Hannover</p>
+                        <p><span class="info-highlight">Status:</span> Masterstudentin</p>
+                    </div>
+                </div>
+                <div class="photo-container">
+                    <img src="photo.jpg" alt="Yingying He">
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Bildungsweg -->
+        <div class="slide" id="slide-2">
+            <h2>Bildungsweg</h2>
+            <div class="education-grid">
+                <div class="education-card">
+                    <h3>🎓 Leibniz Universität Hannover</h3>
+                    <p><strong>Studiengang:</strong> Bauingenieurwesen (Windenergie) Master</p>
+                    <ul>
+                        <li>Windturbinenblatt-Design</li>
+                        <li>Offshore-Windenergieanlagen</li>
+                        <li>Windparkplanung und -bau</li>
+                        <li>Verbundwerkstoffe (Leichtbau)</li>
+                    </ul>
+                </div>
+                <div class="education-card">
+                    <h3>🏛️ Guangxi Universität</h3>
+                    <p><strong>Studiengang:</strong> Bauingenieurwesen Bachelor</p>
+                    <ul>
+                        <li>Werkstoffmechanik, Strukturmechanik</li>
+                        <li>Stahlbetonbau</li>
+                        <li>Tragwerksplanung</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Kompetenzen und Sprachen -->
+        <div class="slide" id="slide-3">
+            <div class="skills-container">
+                <h2>Kompetenzen und Sprachen</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>🛠️ Fachkenntnisse</h3>
+                        <p><strong>Beherrschung von:</strong></p>
+                        <ul>
+                            <li>OpenFAST Windenergie-Simulation</li>
+                            <li>Abaqus Finite-Elemente-Analyse</li>
+                            <li>WindPRO Windparkplanung</li>
+                            <li>AutoCAD Technisches Zeichnen</li>
+                            <li>MATLAB Datenanalyse</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h3>🗣️ Sprachkenntnisse</h3>
+                        <p style="font-size: 1.4rem; margin: 1.5rem 0;"><strong>Deutsch</strong></p>
+                        <p style="font-size: 1.4rem; margin: 1.5rem 0;"><strong>Englisch</strong></p>
+                        <p style="font-size: 1.4rem; margin: 1.5rem 0;"><strong>Chinesisch</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Universitätsprojekte -->
+        <div class="slide" id="slide-4">
+            <div class="project-container">
+                <h2>Universitätsprojekte</h2>
+                <div class="project-card">
+                    <h3>🎓 Projekte an der Leibniz Universität Hannover</h3>
+                    <ul class="project-list">
+                        <li><strong>Dekarbonisierung der Kalksandstein-Industrie durch Windenergie</strong></li>
+                        <li><strong>Bestimmung von Extremlasten im Windturbinenblatt-Design</strong></li>
+                        <li><strong>Monopile-Strukturdesign für Offshore-Windenergieanlagen</strong></li>
+                        <li><strong>Rotorblatt-Design für 4,4 MW Windenergieanlagen</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Hobbys und Interessen -->
+        <div class="slide" id="slide-5">
+            <div class="skills-container">
+                <h2>Hobbys und Interessen</h2>
+                <div class="hobbies-grid">
+                    <div class="hobby-card">
+                        <h3>🏊‍♀️ Schwimmen</h3>
+                        <p>Regelmäßiges Schwimmen hält mich fit und hilft mir beim Stressabbau. Es ist meine liebste Sportart für Entspannung und Gesundheit.</p>
+                    </div>
+                    <div class="hobby-card">
+                        <h3>🐱 Katzen füttern</h3>
+                        <p>Ich liebe es, streunende Katzen zu füttern und mich um sie zu kümmern. Es bringt mir große Freude, diesen Tieren zu helfen.</p>
+                    </div>
+                    <div class="hobby-card">
+                        <h3>🎱 Billard spielen</h3>
+                        <p>Billard ist für mich eine perfekte Kombination aus Strategie und Präzision. Es trainiert meine Konzentration und macht viel Spaß.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Berufserfahrung -->
+        <div class="slide" id="slide-6">
+            <h2>Berufserfahrung</h2>
+            <div class="experience-timeline">
+                <div class="timeline-item">
+                    <h3>🏢 Bundesverband Kalksandsteinindustrie e.V.</h3>
+                    <p><strong>05.2024 - heute | Studentische Hilfskraft</strong></p>
+                    <p>Abteilung: Akademische Nachwuchsförderung - Datenanalyse, Hochschulkooperationen, Social Media</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>🎓 Leibniz Universität Hannover</h3>
+                    <p><strong>02.2024 - 04.2024 | Studentische Hilfskraft</strong></p>
+                    <p>Datenanalyse und Literaturrecherche</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>🐾 Online-Shop für Haustierbedarf</h3>
+                    <p><strong>07.2016 - 10.2019 | Gründerin</strong></p>
+                    <p>Strategieplanung, Fotografie, Werbungdesign</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>🏗️ Guangxi Institut für Bauwissenschaften</h3>
+                    <p><strong>04.2015 - 07.2016 | Statikerin</strong></p>
+                    <p>Konstruktionsplanung, Projektmanagement, Machbarkeitsstudien</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Vielen Dank -->
+        <div class="slide" id="slide-7">
+            <div class="thank-you">
+                <h1>Vielen Dank!</h1>
+                <p style="font-size: 1.8rem; color: #7f8c8d; margin-bottom: 2rem;">Danke für Ihre Aufmerksamkeit</p>
+                <div class="contact-info">
+                    <p style="font-size: 1.8rem; color: #2980b9; font-weight: 600;">
+                        Ich wünsche Ihnen allen viel Erfolg bei der Arbeit und beste Gesundheit!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Zurück</button>
+            <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Weiter →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlideIndex = 1;
+        const totalSlides = 7;
+
+        function updateSlideDisplay() {
+            // Hide all slides
+            for (let i = 1; i <= totalSlides; i++) {
+                const slide = document.getElementById(`slide-${i}`);
+                if (slide) {
+                    slide.classList.remove('active');
+                }
+            }
+            
+            // Show current slide
+            const currentSlide = document.getElementById(`slide-${currentSlideIndex}`);
+            if (currentSlide) {
+                currentSlide.classList.add('active');
+            }
+            
+            // Update counter
+            document.getElementById('current-slide').textContent = currentSlideIndex;
+            
+            // Update button states
+            document.getElementById('prevBtn').disabled = currentSlideIndex === 1;
+            document.getElementById('nextBtn').disabled = currentSlideIndex === totalSlides;
+        }
+
+        function changeSlide(direction) {
+            const newIndex = currentSlideIndex + direction;
+            
+            if (newIndex >= 1 && newIndex <= totalSlides) {
+                currentSlideIndex = newIndex;
+                updateSlideDisplay();
+            }
+        }
+
+        function goToSlide(slideNumber) {
+            if (slideNumber >= 1 && slideNumber <= totalSlides) {
+                currentSlideIndex = slideNumber;
+                updateSlideDisplay();
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                changeSlide(1);
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                changeSlide(-1);
+            } else if (e.key >= '1' && e.key <= '7') {
+                goToSlide(parseInt(e.key));
+            }
+        });
+
+        // Touch support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) {
+                changeSlide(1); // Swipe left, next slide
+            }
+            if (touchEndX > touchStartX + 50) {
+                changeSlide(-1); // Swipe right, previous slide
+            }
+        }
+
+        // Initialize
+        updateSlideDisplay();
+    </script>
+</body>
+</html>
